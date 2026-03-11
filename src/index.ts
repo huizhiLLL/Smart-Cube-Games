@@ -260,6 +260,35 @@ $("#cube").on('touchstart', () => {
   activateTimer();
 });
 
+let lastScrollY = window.scrollY;
+let topBarHidden = false;
+
+function setTopBarHidden(hidden: boolean) {
+  if (topBarHidden === hidden) {
+    return;
+  }
+
+  topBarHidden = hidden;
+  document.body.classList.toggle('top-bar-hidden', hidden);
+}
+
+function handleTopBarVisibility() {
+  const currentScrollY = window.scrollY;
+  const delta = currentScrollY - lastScrollY;
+
+  if (currentScrollY <= 24) {
+    setTopBarHidden(false);
+  } else if (delta > 8 && currentScrollY > 80) {
+    setTopBarHidden(true);
+  } else if (delta < -8) {
+    setTopBarHidden(false);
+  }
+
+  lastScrollY = currentScrollY;
+}
+
+window.addEventListener('scroll', handleTopBarVisibility, { passive: true });
+
 // ========== 游戏切换和魔方控制 ==========
 
 let keyboardMapper: CubeToKeyboardMapper | null = null;
